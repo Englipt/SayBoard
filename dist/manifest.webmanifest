@@ -1,0 +1,12 @@
+{
+  "name": "SayBoard — offline communication board",
+  "short_name": "SayBoard",
+  "description": "A private, offline communication board for people who cannot reliably use speech.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f0",
+  "theme_color": "#101210",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

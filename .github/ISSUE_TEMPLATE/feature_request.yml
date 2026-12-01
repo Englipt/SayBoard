@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement grounded in a real communication need
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What communication need would this address?
+      description: Describe the situation without sharing identifiable information.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What alternatives have you tried?
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project principles
+      options:
+        - label: The core experience can remain usable offline.
+          required: true
+        - label: This request does not require sharing personal data with an application server.
+          required: true

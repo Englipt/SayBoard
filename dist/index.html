@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="A private, offline communication board for people who cannot reliably use speech.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>SayBoard — say what matters</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#board" aria-label="SayBoard home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>SayBoard</span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy-pill"><span aria-hidden="true">●</span> Private on this device</span>
+      <button class="text-button" id="installButton" hidden>Install</button>
+      <button class="icon-button" id="settingsButton" aria-label="Open settings" aria-controls="settingsPanel">Aa</button>
+    </div>
+  </header>
+
+  <main id="board">
+    <section class="message-panel" aria-labelledby="messageLabel">
+      <div class="message-heading">
+        <p class="eyebrow" id="messageLabel">Your message</p>
+        <button class="clear-button" id="clearButton">Clear</button>
+      </div>
+      <div class="message-output" id="messageOutput" role="status" aria-live="polite">Tap a phrase or type below.</div>
+      <div class="message-actions">
+        <button class="speak-button" id="speakButton">
+          <span class="speaker" aria-hidden="true">◖)))</span>
+          Speak aloud
+        </button>
+        <button class="show-button" id="showButton">Show full screen</button>
+      </div>
+      <div class="type-row">
+        <label class="sr-only" for="customMessage">Type a message</label>
+        <input id="customMessage" autocomplete="off" placeholder="Type a message…" maxlength="240">
+        <button id="useTypedButton">Use message</button>
+      </div>
+    </section>
+
+    <section class="answer-strip" aria-label="Quick answers">
+      <button class="answer yes" data-phrase="Yes">YES</button>
+      <button class="answer no" data-phrase="No">NO</button>
+      <button class="answer unsure" data-phrase="I don't know">I DON'T KNOW</button>
+    </section>
+
+    <div class="workspace">
+      <nav class="categories" aria-label="Phrase categories">
+        <p class="eyebrow">Categories</p>
+        <div id="categoryList"></div>
+      </nav>
+
+      <section class="phrase-section" aria-labelledby="categoryTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Communication board</p>
+            <h1 id="categoryTitle">Basic needs</h1>
+          </div>
+          <button class="add-button" id="addPhraseButton">+ Add my phrase</button>
+        </div>
+        <div class="phrase-grid" id="phraseGrid"></div>
+        <p class="tip">Tip: tap any card to place it in the message area. Tap “Speak aloud” when you are ready.</p>
+      </section>
+    </div>
+
+    <section class="trust-panel">
+      <div>
+        <p class="eyebrow">Designed for unreliable moments</p>
+        <h2>Works without a connection.</h2>
+      </div>
+      <p>After the first visit, SayBoard can run offline. Your phrases stay in this browser and are never sent to an application server.</p>
+    </section>
+  </main>
+
+  <dialog id="phraseDialog">
+    <form method="dialog" id="phraseForm">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Personal phrase</p>
+          <h2>Add a button</h2>
+        </div>
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      </div>
+      <label>Phrase<input id="newPhraseText" required maxlength="80" placeholder="For example: Please call my sister"></label>
+      <label>Category<select id="newPhraseCategory"></select></label>
+      <label>Symbol or emoji<input id="newPhraseIcon" maxlength="4" placeholder="☎"></label>
+      <div class="dialog-actions">
+        <button class="secondary" value="cancel">Cancel</button>
+        <button class="primary" id="savePhraseButton" value="default">Save phrase</button>
+      </div>
+    </form>
+  </dialog>
+
+  <aside class="settings" id="settingsPanel" aria-hidden="true">
+    <div class="settings-header">
+      <div><p class="eyebrow">Display & speech</p><h2>Settings</h2></div>
+      <button class="dialog-close" id="closeSettings" aria-label="Close settings">×</button>
+    </div>
+    <div class="setting-row"><div><strong>Extra-large text</strong><span>Make cards and messages bigger</span></div><button class="toggle" id="largeTextToggle" role="switch" aria-checked="false"><span></span></button></div>
+    <div class="setting-row"><div><strong>High contrast</strong><span>Use stronger borders and colors</span></div><button class="toggle" id="contrastToggle" role="switch" aria-checked="false"><span></span></button></div>
+    <label class="voice-label">Voice<select id="voiceSelect"><option>System default</option></select></label>
+    <p class="settings-note">Speech uses voices already installed on this device. Availability varies by browser and operating system.</p>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <section class="focus-message" id="focusMessage" hidden aria-live="assertive">
+    <p id="focusText"></p>
+    <div><button id="focusSpeak">Speak again</button><button id="focusClose">Close</button></div>
+  </section>
+
+  <footer><span>SayBoard is a communication aid, not an emergency service.</span><span id="connectionStatus">Checking offline readiness…</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
